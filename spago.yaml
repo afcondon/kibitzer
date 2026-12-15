@@ -2,17 +2,13 @@ workspace:
   packageSet:
     registry: 77.13.1
   extraPackages:
-    baskerville-core:
-      path: ../purescript-baskerville
+    baskerville-core: "0.1.4"
     mycroft:
       path: ../purescript-mycroft
     baskerville-mycroft:
       path: ../purescript-baskerville-mycroft
-    hylograph-selection:
-      path: ../purescript-hylograph-libs/purescript-hylograph-selection
-    hylograph-transitions:
-      path: ../purescript-hylograph-libs/purescript-hylograph-transitions
-    hylograph-graph:
-      path: ../purescript-hylograph-libs/purescript-hylograph-graph
-    hylograph-simulation:
-      path: ../purescript-hylograph-libs/purescript-hylograph-simulation
+    hylograph-selection: "0.8.0"
+    hylograph-transitions: "0.1.1"
+    hylograph-graph: "0.3.2"
+    hylograph-simulation: "2.0.3"
+    hylograph-forces: "0.2.0"
