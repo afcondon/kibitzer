@@ -1,12 +1,4 @@
 workspace:
   packageSet:
-    registry: 77.13.1
-  extraPackages:
-    baskerville-core: "0.1.4"
-    mycroft: "1.1.0"
-    baskerville-mycroft: "0.1.2"
-    hylograph-selection: "0.8.0"
-    hylograph-transitions: "0.1.1"
-    hylograph-graph: "0.3.2"
-    hylograph-simulation: "2.0.3"
-    hylograph-forces: "0.2.0"
+    registry: 87.4.0
+  extraPackages: {}
