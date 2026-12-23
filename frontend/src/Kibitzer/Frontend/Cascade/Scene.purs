@@ -191,7 +191,7 @@ gridChrome count = rowLabels <> rowLines <> headers
 
 marksTree :: Number -> (Maybe Int -> Effect Unit) -> Array RenderMark -> Tree
 marksTree tokens onHover rmarks =
-  forEach "marks" Group rmarks (_.mark.key) (markTemplate tokens onHover)
+  forEach "marks" rmarks (_.mark.key) (markTemplate tokens onHover)
 
 -- | One mark, its attributes a pure function of animation progress:
 -- | entering marks fly in from the event rail and fade up; exiting marks
@@ -304,7 +304,7 @@ markTemplate tokens onHover rm =
 -- | line is unhoverable, and the provenance tooltip is the whole point.
 edgesTree :: Array EdgeLine -> Tree
 edgesTree edges =
-  forEach "edges" Group edges _.key \e ->
+  forEach "edges" edges _.key \e ->
     elem Group []
       [ elem Line
           [ F.x1 e.x1
@@ -329,7 +329,7 @@ edgesTree edges =
 
 bracketsTree :: Number -> Array Bracket -> Tree
 bracketsTree fade brackets =
-  forEach "brackets" Group brackets _.key \b ->
+  forEach "brackets" brackets _.key \b ->
     let
       yTop = fromMaybe 0.0 (minimum b.ys) - 8.0
       yBottom = fromMaybe 0.0 (maximum b.ys) + 8.0
@@ -363,7 +363,7 @@ bracketsTree fade brackets =
 -- | fading in as the notebook fades out.
 dagAxisTree :: Number -> Array { y :: Number, label :: String } -> Tree
 dagAxisTree opacity levels =
-  forEach "dagaxis" Group levels (\l -> "lvl" <> l.label) \l ->
+  forEach "dagaxis" levels (\l -> "lvl" <> l.label) \l ->
     elem Group []
       [ elem Line
           [ F.x1 36.0
@@ -395,7 +395,7 @@ dagAxisTree opacity levels =
 -- | the notebook fades out.
 ringsTree :: Number -> Array Radial.RingGuide -> Tree
 ringsTree opacity rings =
-  forEach "rings" Group rings (\g -> "ring" <> show g.r) \g ->
+  forEach "rings" rings (\g -> "ring" <> show g.r) \g ->
     let
       circleAttrs =
         [ F.cx Radial.centre.x
@@ -444,7 +444,7 @@ railTree label =
 
 stripTree :: (Int -> Effect Unit) -> Array StripBar -> Tree
 stripTree onBar bars =
-  forEach "strip" Rect bars (\b -> "s" <> show b.index) \b ->
+  forEach "strip" bars (\b -> "s" <> show b.index) \b ->
     let
       n = Array.length bars
       slot = L.stripSlot n b.index

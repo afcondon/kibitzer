@@ -152,7 +152,7 @@ renderPacksPosition input = do
 
 orbitGuides :: PlayerCount -> Map Int (Set Int) -> Tree
 orbitGuides count orbits =
-  forEach "orbit-guides" Circle live (\(loc /\ _) -> "og" <> show loc) \(loc /\ _) ->
+  forEach "orbit-guides" live (\(loc /\ _) -> "og" <> show loc) \(loc /\ _) ->
     let
       a = anchorFor count loc
     in
@@ -186,7 +186,7 @@ renderPacksFrame
      }
   -> Effect Unit
 renderPacksFrame { envLoc, nodes, states, anim, hover, onHover } = do
-  _ <- rerender "#packs-bubbles" (forEach "bubbles" Circle bubbles _.key template)
+  _ <- rerender "#packs-bubbles" (forEach "bubbles" bubbles _.key template)
   pure unit
   where
   emphasis nodeId = case hover of
